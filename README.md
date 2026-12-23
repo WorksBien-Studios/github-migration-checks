@@ -9,6 +9,9 @@
 | Azure Boards work item links | [boards.json](boards.json) | A PR link survived, a commit link disappeared |
 | Bitbucket Data Center | [bitbucket.json](bitbucket.json) | A branch now permits force pushes |
 
+**[Run the full project checks online →](https://migrations.worksbienstudios.com/)**  
+Use Azure Pipelines, Repos and Boards together, or select Bitbucket Data Center. Compare a previous report after repairs and download CSV and JSON findings.
+
 ## Try a sample in under a minute
 
 Download the [v1.0.0 source ZIP](https://github.com/WorksBien-Studios/github-migration-checks/archive/refs/tags/v1.0.0.zip) and extract it. In that folder, run the following with Node.js 22. No npm install, account, browser or access token is needed.
@@ -48,7 +51,16 @@ The tool reads the local file you select and writes a result to stdout. It makes
 
 This is a spot check. It trusts the evidence you collect and cannot authorize cutover. It does not fetch records, evaluate full rulesets, confirm reviewer identities, prove that a status was required or resolve links against live services.
 
-**Need a project-wide review?** [Contact WorksBien Studios](mailto:info@worksbienstudios.com?subject=GitHub%20migration%20checks) about a private pilot covering multiple repositories, detailed findings and a comparison after fixes. Include only the migration route and an approximate repository count. Keep source code, credentials and exports private.
+## Project reports and checkout
+
+[Open GitHub Migration Checks](https://migrations.worksbienstudios.com/) and choose your checker. Download the project template, replace the example identifiers and review your file before checkout. The online tool uses a more detailed format than these offline examples.
+
+- The Azure bundle includes Pipelines, Repos and Boards for one project. Bitbucket Data Center is a separate purchase.
+- One-time payment through Stripe. The final screen shows the price before you leave for checkout. Access lasts 24 hours from order creation. Keep the same browser and project name for retests.
+- Run up to 100 cases per manifest, 256 KiB per file. Compare against a previous report of up to 1 MiB.
+- The online service processes evidence on Cloudflare and does not retain the uploaded files. Use aliases and remove credentials. The CLI in this repository stays offline.
+
+[Privacy](https://migrations.worksbienstudios.com/#privacy) · [Terms and support](https://migrations.worksbienstudios.com/#terms)
 
 ## Verify the release
 
@@ -56,6 +68,6 @@ This is a spot check. It trusts the evidence you collect and cannot authorize cu
 node test.cjs
 ```
 
-Tests use synthetic fixtures, Node built-ins and disposable local files. The [latest release](https://github.com/WorksBien-Studios/github-migration-checks/releases/latest) includes the source, test suite and sample inputs. Use the [checksums](SHA256SUMS) to compare individual extracted files.
+Tests use synthetic fixtures, Node built-ins and disposable local files. The [latest release](https://github.com/WorksBien-Studios/github-migration-checks/releases/latest) includes the source, test suite and sample inputs. Use the checksums inside the extracted archive to verify the corresponding release.
 
 © 2026 WorksBien Studios Inc. You may run this public diagnostic at no charge for personal or internal business use. All other rights reserved. WorksBien is independent of GitHub, Microsoft and Atlassian.
