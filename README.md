@@ -2,34 +2,58 @@
 
 **Did your Azure pipeline run for the right pull request after the move to GitHub?** A green manual build can hide a missing pull request trigger. This offline command-line tool checks one observation at a time, explains the first discrepancy, and tells you what to verify next.
 
-| After moving to GitHub | Example | What the example catches |
+| Free example | What the example catches | Optional project check |
 | --- | --- | --- |
-| Azure Pipelines | [pipelines.json](pipelines.json) | A successful manual run offered as PR validation |
-| Azure Repos branch policies | [azure.json](azure.json) | Two required approvals became one |
-| Azure Boards work item links | [boards.json](boards.json) | A PR link survived, a commit link disappeared |
-| Bitbucket Data Center | [bitbucket.json](bitbucket.json) | A branch now permits force pushes |
+| [Azure Pipelines](#azure-pipelines-example) | A successful manual run offered as PR validation | [Check PR builds](https://migrations.worksbienstudios.com/?check=pipelines) |
+| [Azure Repos](azure.json) | Two required approvals became one | [Check branch policies](https://migrations.worksbienstudios.com/?check=azure) |
+| [Azure Boards](#azure-boards-example) | A PR link survived, a commit link disappeared | [Check work item links](https://migrations.worksbienstudios.com/?check=boards) |
+| [Bitbucket Data Center](bitbucket.json) | A branch now permits force pushes | [Check restrictions](https://migrations.worksbienstudios.com/?check=bitbucket) |
 
-**[Run the full project checks online →](https://migrations.worksbienstudios.com/)**  
-Use Azure Pipelines, Repos and Boards together, or select Bitbucket Data Center. Compare a previous report after repairs and download CSV and JSON findings.
+Project file review is free. [See report features and pricing](#project-reports-and-checkout) before uploading evidence.
 
 ## Try a sample in under a minute
 
-Download the [v1.0.0 source ZIP](https://github.com/WorksBien-Studios/github-migration-checks/archive/refs/tags/v1.0.0.zip) and extract it. In that folder, run the following with Node.js 22. No npm install, account, browser or access token is needed.
+Download the [v1.0.0 source ZIP](https://github.com/WorksBien-Studios/github-migration-checks/archive/refs/tags/v1.0.0.zip) and extract it. Run the examples in that folder with Node.js 22. No npm install, account, browser or access token is needed. All four examples deliberately exit with code 1. Add `--csv` for a spreadsheet-friendly result.
+
+### Azure Pipelines example
+
+Did PR 42 trigger a build? The [free sample file](pipelines.json) has a successful **manual** build for the right revision. Extract the [offline checker ZIP](https://github.com/WorksBien-Studios/github-migration-checks/archive/refs/tags/v1.0.0.zip) and run this in its folder with Node.js 22.
 
 ```sh
 node migration-check.cjs pipelines.json
 ```
 
-```json
-{
-  "check": "pipelines",
-  "status": "difference",
-  "code": "NOT_PR",
-  "next": "Find a pull request validation run. A push or manual build is insufficient."
-}
+The result is `NOT_PR`. A manual run leaves the PR trigger unverified. Try these edits in separate copies of the original sample.
+
+| Change to the sample | Expected result |
+| --- | --- |
+| Set `reason` to `"noRun"` and `runPr`, `runRevision` and `result` to `null` | `NO_RUN` |
+| Set `reason` to `"pullRequest"`, `runPr` to `42` and `result` to `"failed"` | `RUN_RESULT` |
+| Set `reason` to `"pullRequest"` and `runPr` to `42` | `SAMPLE_ONLY` |
+
+For a real comparison, filter by pipeline definition and tested revision first. Use `noRun` only after a complete search. A failed PR build still shows that validation fired. [Collect the evidence](GUIDE.md#azure-pipelines-after-a-repository-move).
+
+**Checking multiple PRs?** [Open the Azure Pipelines project checker](https://migrations.worksbienstudios.com/?check=pipelines) to review a project file for free. The optional paid report compares runs and required checks across cases.
+
+### Azure Boards example
+
+Did both links survive the move? The [free sample file](boards.json) expects PR 42 and a commit, but only the PR appears. Extract the [offline checker ZIP](https://github.com/WorksBien-Studios/github-migration-checks/archive/refs/tags/v1.0.0.zip) and run this in its folder with Node.js 22.
+
+```sh
+node migration-check.cjs boards.json
 ```
 
-All four examples deliberately exit with code 1. To see a match, copy `azure.json` outside this checkout, change `githubReviews` from 1 to 2 in the copy and run the tool again. For a spreadsheet-friendly report use `node migration-check.cjs boards.json --csv`.
+The result is `MISSING_LINK`. In a copy of the sample, change only `actualLinks` and run it again.
+
+| Contents of `actualLinks` | Expected result |
+| --- | --- |
+| The two entries from `expectedLinks`, once each | `SAMPLE_ONLY` |
+| The same entries with the commit repeated | `DUPLICATE` |
+| The same PR and a different 40-digit hexadecimal commit SHA | `MISSING_LINK` |
+
+Filter to the mapped GitHub repository before comparing. An old Azure Repos link can carry the same SHA. After a repair, check that a second pass preserves the PR and leaves exactly one GitHub commit link. [Collect the evidence](GUIDE.md#azure-boards-work-item-relations).
+
+**Checking multiple work items?** [Open the Azure Boards project checker](https://migrations.worksbienstudios.com/?check=boards) to review a project file for free. The optional paid report identifies affected cases and compares results after repairs.
 
 ## Use your own observations
 
@@ -53,10 +77,16 @@ This is a spot check. It trusts the evidence you collect and cannot authorize cu
 
 ## Project reports and checkout
 
-[Open GitHub Migration Checks](https://migrations.worksbienstudios.com/) and choose your checker. Download the project template, replace the example identifiers and review your file before checkout. The online tool uses a more detailed format than these offline examples.
+The free CLI checks one observation at a time on your computer. The hosted service reviews a project file for free. A paid report adds case-by-case findings, CSV and JSON downloads and comparison with an earlier report.
 
-- The Azure bundle includes Pipelines, Repos and Boards for one project. Bitbucket Data Center is a separate purchase.
-- One-time payment through Stripe. The final screen shows the price before you leave for checkout. Access lasts 24 hours from order creation. Keep the same browser and project name for retests.
+| Report coverage | One-time price per project |
+| --- | --- |
+| Azure Pipelines, Azure Repos and Azure Boards | C$249 for all three together |
+| Bitbucket Data Center | C$299 |
+
+Download the selected checker's **project template**. It uses a different format from the offline samples. Fill it in and choose **Review evidence**. To purchase, choose **View checkout** and continue to Stripe.
+
+- Applicable tax is calculated at checkout. Access lasts 24 hours from order creation. Keep the same browser and project name for retests.
 - Run up to 100 cases per manifest, 256 KiB per file. Compare against a previous report of up to 1 MiB.
 - The online service processes evidence on Cloudflare and does not retain the uploaded files. Use aliases and remove credentials. The CLI in this repository stays offline.
 
