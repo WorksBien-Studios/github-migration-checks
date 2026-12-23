@@ -1,2 +1,61 @@
-# github-migration-checks
-Offline GitHub migration checks for Azure Pipelines, Azure Boards links, Azure Repos branch policies and Bitbucket Data Center. Local JSON input, no tokens or npm packages.
+# GitHub Migration Checks
+
+**Did your Azure pipeline run for the right pull request after the move to GitHub?** A green manual build can hide a missing pull request trigger. This offline command-line tool checks one observation at a time, explains the first discrepancy, and tells you what to verify next.
+
+| After moving to GitHub | Example | What the example catches |
+| --- | --- | --- |
+| Azure Pipelines | [pipelines.json](pipelines.json) | A successful manual run offered as PR validation |
+| Azure Repos branch policies | [azure.json](azure.json) | Two required approvals became one |
+| Azure Boards work item links | [boards.json](boards.json) | A PR link survived, a commit link disappeared |
+| Bitbucket Data Center | [bitbucket.json](bitbucket.json) | A branch now permits force pushes |
+
+## Try a sample in under a minute
+
+Download the [v1.0.0 source ZIP](https://github.com/WorksBien-Studios/github-migration-checks/archive/refs/tags/v1.0.0.zip) and extract it. In that folder, run the following with Node.js 22. No npm install, account, browser or access token is needed.
+
+```sh
+node migration-check.cjs pipelines.json
+```
+
+```json
+{
+  "check": "pipelines",
+  "status": "difference",
+  "code": "NOT_PR",
+  "next": "Find a pull request validation run. A push or manual build is insufficient."
+}
+```
+
+All four examples deliberately exit with code 1. To see a match, copy `azure.json` outside this checkout, change `githubReviews` from 1 to 2 in the copy and run the tool again. For a spreadsheet-friendly report use `node migration-check.cjs boards.json --csv`.
+
+## Use your own observations
+
+1. Pick one repository and a specific PR, branch or work item. Record the migration route, tool version, scope and capture time privately. Check the source baseline against the target for the same observation.
+2. Copy the relevant example outside the repository. Follow the [field guide](GUIDE.md) to enter only the normalized values. Raw exports and YAML files are unsupported.
+3. Start with `complete` set to `false`. Set it to `true` only once you have checked visibility, pagination, mappings and the applicable time window. Use `null` for unknown observations. A missing field is invalid.
+4. Run the check, resolve the reported issue, then capture fresh evidence and repeat. A single sample can contain more than one discrepancy.
+
+| Exit | Output | Meaning |
+| --- | --- | --- |
+| 0 | `sample_match` | The measured values agree in this sample. Help also exits 0. |
+| 1 | `difference` | Review the finding before sign-off. A tighter target rule may be intentional. |
+| 2 | `incomplete` | Gather the missing evidence and rerun. |
+| 3 | Error on stderr | Check the file type, size, field names, values and arguments. |
+
+## What this covers
+
+The tool reads the local file you select and writes a result to stdout. It makes no network requests or repository changes. Reports contain fixed descriptions and codes, with no input filenames, commit IDs or raw values. [Privacy and safe reporting](SECURITY.md) explains how to keep project evidence local.
+
+This is a spot check. It trusts the evidence you collect and cannot authorize cutover. It does not fetch records, evaluate full rulesets, confirm reviewer identities, prove that a status was required or resolve links against live services.
+
+**Need a project-wide review?** [Contact WorksBien Studios](mailto:info@worksbienstudios.com?subject=GitHub%20migration%20checks) about a private pilot covering multiple repositories, detailed findings and a comparison after fixes. Include only the migration route and an approximate repository count. Keep source code, credentials and exports private.
+
+## Verify the release
+
+```sh
+node test.cjs
+```
+
+Tests use synthetic fixtures, Node built-ins and disposable local files. The [latest release](https://github.com/WorksBien-Studios/github-migration-checks/releases/latest) includes the source, test suite and sample inputs. Use the [checksums](SHA256SUMS) to compare individual extracted files.
+
+© 2026 WorksBien Studios Inc. You may run this public diagnostic at no charge for personal or internal business use. All other rights reserved. WorksBien is independent of GitHub, Microsoft and Atlassian.

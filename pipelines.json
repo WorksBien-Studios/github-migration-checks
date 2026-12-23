@@ -1,0 +1,10 @@
+{
+  "check": "pipelines",
+  "complete": true,
+  "pr": 42,
+  "expectedRevision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "reason": "manual",
+  "runPr": null,
+  "runRevision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "result": "succeeded"
+}

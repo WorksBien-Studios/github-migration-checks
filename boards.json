@@ -1,0 +1,11 @@
+{
+  "check": "boards",
+  "complete": true,
+  "expectedLinks": [
+    "pr:42",
+    "commit:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+  ],
+  "actualLinks": [
+    "pr:42"
+  ]
+}

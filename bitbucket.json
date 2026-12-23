@@ -1,0 +1,11 @@
+{
+  "check": "bitbucket",
+  "complete": true,
+  "projectRulesReviewed": true,
+  "sourceReviews": 2,
+  "githubReviews": 2,
+  "sourceBlocksForcePush": true,
+  "githubBlocksForcePush": false,
+  "sourceBlocksDeletion": true,
+  "githubBlocksDeletion": true
+}

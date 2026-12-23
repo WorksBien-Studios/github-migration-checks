@@ -1,0 +1,13 @@
+# Allow only the public distribution files by default.
+*
+!.gitignore
+!README.md
+!GUIDE.md
+!SECURITY.md
+!SHA256SUMS
+!migration-check.cjs
+!test.cjs
+!azure.json
+!bitbucket.json
+!boards.json
+!pipelines.json

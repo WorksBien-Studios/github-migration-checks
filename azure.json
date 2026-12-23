@@ -1,0 +1,10 @@
+{
+  "check": "azure",
+  "complete": true,
+  "sourceReviews": 2,
+  "githubReviews": 1,
+  "sourceBlocksForcePush": true,
+  "githubBlocksForcePush": true,
+  "sourceBlocksDeletion": true,
+  "githubBlocksDeletion": true
+}
